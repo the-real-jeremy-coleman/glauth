@@ -1,0 +1,64 @@
+version: 2
+updates:
+  # Enable Go module updates
+  - package-ecosystem: "gomod"
+    directory: "/v2"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "05:00"
+      timezone: "America/New_York"
+    open-pull-requests-limit: 5
+    labels:
+      - "dependencies"
+      - "go"
+    assignees:
+      - "the-real-jeremy-coleman"
+    reviewers:
+      - "the-real-jeremy-coleman"
+    commit-message:
+      prefix: "chore(deps)"
+      include: "scope"
+    groups:
+      opentelemetry:
+        patterns:
+          - "go.opentelemetry.io/*"
+      prometheus:
+        patterns:
+          - "github.com/prometheus/*"
+
+  # Enable GitHub Actions updates
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "05:00"
+      timezone: "America/New_York"
+    open-pull-requests-limit: 3
+    labels:
+      - "dependencies"
+      - "github-actions"
+    assignees:
+      - "the-real-jeremy-coleman"
+    commit-message:
+      prefix: "chore(ci)"
+      include: "scope"
+
+  # Enable Docker base image updates
+  - package-ecosystem: "docker"
+    directory: "/v2/docker"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "05:00"
+      timezone: "America/New_York"
+    open-pull-requests-limit: 2
+    labels:
+      - "dependencies"
+      - "docker"
+    assignees:
+      - "the-real-jeremy-coleman"
+    commit-message:
+      prefix: "chore(docker)"
+      include: "scope"

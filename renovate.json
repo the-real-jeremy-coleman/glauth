@@ -1,0 +1,74 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": [
+    "config:recommended"
+  ],
+  "labels": ["dependencies"],
+  "assignees": ["the-real-jeremy-coleman"],
+  "reviewers": ["the-real-jeremy-coleman"],
+  "schedule": [
+    "before 6am on monday"
+  ],
+  "timezone": "America/New_York",
+  "prConcurrentLimit": 5,
+  "prHourlyLimit": 2,
+  "packageRules": [
+    {
+      "description": "Group Go dependencies",
+      "matchManagers": ["gomod"],
+      "groupName": "Go dependencies",
+      "groupSlug": "go-deps"
+    },
+    {
+      "description": "Group Docker base images",
+      "matchDatasources": ["docker"],
+      "matchPackagePatterns": ["^cgr.dev/chainguard/wolfi-base"],
+      "groupName": "Wolfi base images",
+      "groupSlug": "wolfi-base",
+      "automerge": true,
+      "automergeType": "pr",
+      "ignoreTests": false
+    },
+    {
+      "description": "Group GitHub Actions",
+      "matchManagers": ["github-actions"],
+      "groupName": "GitHub Actions",
+      "groupSlug": "github-actions",
+      "automerge": true,
+      "automergeType": "pr"
+    },
+    {
+      "description": "Auto-merge patch updates for Go dependencies",
+      "matchManagers": ["gomod"],
+      "matchUpdateTypes": ["patch"],
+      "automerge": true,
+      "automergeType": "pr"
+    },
+    {
+      "description": "OpenTelemetry updates",
+      "matchPackagePatterns": ["^go.opentelemetry.io"],
+      "groupName": "OpenTelemetry",
+      "groupSlug": "otel"
+    },
+    {
+      "description": "Prometheus updates",
+      "matchPackagePatterns": ["^github.com/prometheus"],
+      "groupName": "Prometheus",
+      "groupSlug": "prometheus"
+    }
+  ],
+  "vulnerabilityAlerts": {
+    "enabled": true,
+    "labels": ["security"],
+    "assignees": ["the-real-jeremy-coleman"]
+  },
+  "osvVulnerabilityAlerts": true,
+  "separateMajorMinor": true,
+  "separateMinorPatch": false,
+  "semanticCommits": "enabled",
+  "commitMessagePrefix": "chore(deps):",
+  "commitMessageAction": "update",
+  "commitMessageTopic": "{{depName}}",
+  "prCreation": "immediate",
+  "rebaseWhen": "behind-base-branch"
+}
